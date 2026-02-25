@@ -12,9 +12,10 @@ interface ReviewStepProps {
   onSubmit: () => void
   onBack: () => void
   isSubmitting: boolean
+  isTest: boolean
 }
 
-export default function ReviewStep({ data, onSubmit, onBack, isSubmitting }: ReviewStepProps) {
+export default function ReviewStep({ data, onSubmit, onBack, isSubmitting, isTest }: ReviewStepProps) {
   const distance = Number(data.ending_mileage) - Number(data.starting_mileage)
   const cost = distance * Number(data.cost_per_km)
 
@@ -37,6 +38,12 @@ export default function ReviewStep({ data, onSubmit, onBack, isSubmitting }: Rev
         <h2 className="text-2xl font-bold text-silver-100">Review Trip</h2>
         <p className="text-silver-400 mt-1">Confirm the details before saving</p>
       </div>
+
+      {isTest && (
+        <div className="flex items-center justify-center gap-2 rounded-lg bg-amber-500/10 border border-amber-500/30 py-2 px-4">
+          <span className="text-amber-400 text-sm font-medium">Test mode — this trip won't be saved to Notion</span>
+        </div>
+      )}
 
       <div className="bg-charcoal-800 rounded-xl p-5 space-y-3">
         {fields.map(({ label, value, highlight }) => (
@@ -74,6 +81,8 @@ export default function ReviewStep({ data, onSubmit, onBack, isSubmitting }: Rev
               </svg>
               Saving...
             </>
+          ) : isTest ? (
+            'Test Submit'
           ) : (
             'Save to Notion'
           )}

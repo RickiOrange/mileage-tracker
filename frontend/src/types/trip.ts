@@ -7,6 +7,7 @@ export interface TripData {
   vehicle?: string
   cost_per_km?: number
   date?: string
+  is_test?: boolean
 }
 
 export interface TripResponse {

@@ -31,6 +31,7 @@ const INITIAL_DATA = {
 export default function TripForm() {
   const [step, setStep] = useState(0)
   const [data, setData] = useState(INITIAL_DATA)
+  const [isTest, setIsTest] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<{ message: string; distance: number | null } | null>(null)
@@ -81,6 +82,7 @@ export default function TripForm() {
         vehicle: data.vehicle,
         cost_per_km: Number(data.cost_per_km),
         date: data.date,
+        is_test: isTest,
       })
       setSuccess({ message: result.message, distance: result.distance_km })
     } catch (err) {
@@ -104,7 +106,7 @@ export default function TripForm() {
   if (isReview) {
     return (
       <div>
-        <ReviewStep data={data} onSubmit={handleSubmit} onBack={handleBack} isSubmitting={isSubmitting} />
+        <ReviewStep data={data} onSubmit={handleSubmit} onBack={handleBack} isSubmitting={isSubmitting} isTest={isTest} />
         {error && (
           <p className="mt-4 text-center text-red-400 bg-red-400/10 rounded-lg py-2 px-4">{error}</p>
         )}
@@ -186,6 +188,19 @@ export default function TripForm() {
             <span className="text-silver-500">Vehicle: </span>
             <span className="text-silver-300">{data.vehicle}</span>
           </div>
+        </div>
+        <div className="border-t border-charcoal-600 pt-2 mt-2">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={isTest}
+              onChange={(e) => setIsTest(e.target.checked)}
+              className="w-4 h-4 rounded border-charcoal-500 bg-charcoal-700 accent-amber-500"
+            />
+            <span className={`text-sm font-medium ${isTest ? 'text-amber-400' : 'text-silver-500'}`}>
+              Test mode {isTest && '— won\u2019t save to Notion'}
+            </span>
+          </label>
         </div>
       </div>
 

@@ -18,6 +18,7 @@ class TripRequest(BaseModel):
     vehicle: str | None = None
     cost_per_km: float | None = None
     date: str | None = None
+    is_test: bool = False
 
 
 class TripResponse(BaseModel):
@@ -41,6 +42,15 @@ async def create_trip(trip: TripRequest):
             detail="Ending mileage must be greater than starting mileage",
         )
 
+    distance = trip.ending_mileage - trip.starting_mileage
+
+    if trip.is_test:
+        return TripResponse(
+            success=True,
+            message=f"TEST — Trip logged: {distance:.0f} km to {trip.to} (not saved)",
+            distance_km=distance,
+        )
+
     notion = NotionClient(settings.notion_api_key, settings.notion_database_id)
 
     try:
@@ -57,7 +67,6 @@ async def create_trip(trip: TripRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to save to Notion: {e}")
 
-    distance = trip.ending_mileage - trip.starting_mileage
     return TripResponse(
         success=True,
         message=f"Trip logged: {distance:.0f} km to {trip.to}",
