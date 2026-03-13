@@ -1,10 +1,20 @@
 interface SuccessViewProps {
   message: string
   distance: number | null
+  amount?: number | null
+  title?: string
+  buttonText?: string
   onReset: () => void
 }
 
-export default function SuccessView({ message, distance, onReset }: SuccessViewProps) {
+export default function SuccessView({
+  message,
+  distance,
+  amount,
+  title = 'Trip Logged',
+  buttonText = 'Log Another Trip',
+  onReset,
+}: SuccessViewProps) {
   return (
     <div className="text-center space-y-6 py-8">
       <div className="w-20 h-20 mx-auto rounded-full bg-green-500/20 flex items-center justify-center">
@@ -14,10 +24,13 @@ export default function SuccessView({ message, distance, onReset }: SuccessViewP
       </div>
 
       <div>
-        <h2 className="text-2xl font-bold text-silver-100">Trip Logged</h2>
+        <h2 className="text-2xl font-bold text-silver-100">{title}</h2>
         <p className="text-silver-400 mt-2">{message}</p>
-        {distance !== null && (
+        {distance !== null && distance !== undefined && (
           <p className="text-accent-300 text-3xl font-bold mt-4">{distance} km</p>
+        )}
+        {amount !== null && amount !== undefined && (
+          <p className="text-accent-300 text-3xl font-bold mt-4">R{amount.toFixed(2)}</p>
         )}
       </div>
 
@@ -26,7 +39,7 @@ export default function SuccessView({ message, distance, onReset }: SuccessViewP
         className="px-8 py-3 rounded-lg bg-accent-500 text-white font-semibold hover:bg-accent-600
                    transition-colors active:scale-95"
       >
-        Log Another Trip
+        {buttonText}
       </button>
     </div>
   )

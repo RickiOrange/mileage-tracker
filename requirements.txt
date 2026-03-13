@@ -4,3 +4,8 @@ httpx
 python-dotenv
 pydantic
 pydantic-settings
+anthropic
+python-multipart
+openpyxl
+fpdf2
+Pillow

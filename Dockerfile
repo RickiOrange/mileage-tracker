@@ -14,6 +14,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app/ ./app/
 COPY --from=frontend-build /build/../app/static ./app/static/
 
+# Create receipts directory
+RUN mkdir -p receipts
+
 ENV PORT=8000
 EXPOSE ${PORT}
 CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT}

@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
-from app.routers import trips
+from app.routers import trips, expenses, invoices
 
 app = FastAPI(title="Mileage Tracker")
 
@@ -17,6 +17,8 @@ app.add_middleware(
 )
 
 app.include_router(trips.router)
+app.include_router(expenses.router)
+app.include_router(invoices.router)
 
 static_dir = Path(__file__).parent / "static"
 if static_dir.exists():
